@@ -4,6 +4,15 @@ Ein n8n-Workflow, der gescannte Briefe und E-Mail-Belege **automatisch einordnet
 
 > Läuft bei mir im Alltag: Alle 15 Minuten kommen neue Dokumente aus Paperless dazu und landen fertig sortiert in der Dateiablage.
 
+## Auf einen Blick
+
+| | |
+| --- | --- |
+| **Problem** | Rund 25 Briefe pro Monat von Hand einordnen, umbenennen und ablegen, je etwa 4 Minuten. |
+| **Lösung** | Alle 15 Minuten holt n8n neue Dokumente aus Paperless, eine lokale KI ordnet sie ein, und sie landen benannt im richtigen Ordner. |
+| **Architektur** | n8n + Paperless-ngx (OCR) + Ollama/Qwen 2.5 + FTP. **KI:** Person, Kategorie, Absender, Datum in festem JSON-Schema. **Regeln:** Erreichbarkeit, keine Doppelverarbeitung, unsichere Fälle in den Prüfordner. |
+| **Ergebnis** | Gut 1,5 Stunden Ersparnis pro Monat, kein Dokument verlässt das Heimnetz. Gelernt: KI-Antworten per Schema verlässlich machen und Unsicherheit an einen Menschen übergeben. |
+
 ## Das Problem
 
 Post und Rechnungen kommen ungeordnet an. Von Hand müsste man bei jedem Dokument herausfinden, von wem es ist, worum es geht und wohin es gehört, es dann umbenennen und richtig ablegen. Das kostet Zeit und wird schnell liegen gelassen.
